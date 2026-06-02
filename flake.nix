@@ -9,6 +9,15 @@
       { self, inputs, ... }:
       {
         systems = inputs.nixpkgs.lib.systems.flakeExposed;
+        flake.templates.default = {
+          path = ./.;
+          description = "Template for creating latex projects";
+          welcomeText = ''
+            # Getting started
+            - Run `nix develop` to start interactive editing
+            - Run `nix build` to build project
+          '';
+        };
         perSystem =
           {
             lib,
